@@ -5,6 +5,7 @@ public:
             return nums.size();
         }
         unordered_set<int> numsSet;
+        numsSet.reserve(nums.size());
         for (int i = 0; i < nums.size(); i++) {
             numsSet.insert(nums[i]);
         }
