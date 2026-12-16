@@ -1,32 +1,22 @@
 class Solution {
 public:
     bool isValidSudoku(vector<vector<char>>& board) {
-        for(int i=0; i<9;i++){
-            int arr[10] = {0};
-            for(int j=0; j<9; j++){
-                if(board[i][j] == '.'){continue;}
-                if(arr[board[i][j] -'1'] != 0){return false;}
-                arr[ board[i][j] -'1']++;
-            }
-        }
-        for(int i=0; i<9;i++){
-            int arr[10] = {0};
-            for(int j=0; j<9; j++){
-                if(board[j][i] == '.'){continue;}
-                if(arr[board[j][i] -'1'] != 0){return false;}
-                arr[ board[j][i] -'1']++;
-            }
-        }
-        for (int square = 0; square < 9; square++) {
-            int arr[10] = {0};
-            for (int i = 0; i < 3; i++) {
-                for (int j = 0; j < 3; j++) {
-                    int row = (square / 3) * 3 + i;
-                    int col = (square % 3) * 3 + j;
-                    if (board[row][col] == '.') continue;
-                    if (arr[board[row][col] -'1'] != 0) return false;
-                    arr[board[row][col] -'1']++;
+        unordered_map<int, unordered_set<char>> rows, cols;
+        map<pair<int, int>, unordered_set<char>> squares;
+
+        for (int r = 0; r < 9; r++) {
+            for (int c = 0; c < 9; c++) {
+                if (board[r][c] == '.') continue;
+
+                pair<int, int> squareKey = {r / 3, c / 3};
+
+                if (rows[r].count(board[r][c]) || cols[c].count(board[r][c]) || squares[squareKey].count(board[r][c])) {
+                    return false;
                 }
+
+                rows[r].insert(board[r][c]);
+                cols[c].insert(board[r][c]);
+                squares[squareKey].insert(board[r][c]);
             }
         }
         return true;
