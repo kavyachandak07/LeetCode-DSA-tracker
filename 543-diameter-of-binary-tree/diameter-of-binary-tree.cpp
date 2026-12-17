@@ -11,18 +11,18 @@
  */
 class Solution {
 public:
+    int result = INT_MIN;
     int diameterOfBinaryTree(TreeNode* root) {
-        if(root==NULL){return 0;}
-        int d1=height(root->left)+height(root->right);
-        int d2=diameterOfBinaryTree(root->left);
-        int d3=diameterOfBinaryTree(root->right);
-        return max(max(d1,d2),d3);
+        int h = height(root);
+
+        return result;
     }
     int height(TreeNode* root){
         if(root==NULL){return 0;}
 
         int l=height(root->left);
         int r=height(root->right);
+        result = max(result, l + r);
         return max(l,r)+1;
     }
 };
