@@ -6,27 +6,35 @@
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
+ * right(right) {}
  * };
  */
 class Solution {
 public:
-    bool flag = true;
-    bool isBalanced(TreeNode* root) {
-        int h = dfs(root);
-        return flag;
-    }
-
-    int dfs(TreeNode* root){
-        if(!flag || root == NULL ){return 0;}
-
-        int l = dfs(root->left);
-        int r = dfs(root->right);
-        if( ((l -r) >1 ) || ((r-l) >1) ){
-            flag=false;
-            return 0;
+    // height,isbalacedornot
+    pair<int, bool> isit(TreeNode* root) {
+        pair<int, bool> out,lp,rp;
+        if (root == NULL) {
+            return {0, true};
         }
-        return (max(l,r) + 1);
 
+        lp = isit(root->left);
+        rp = isit(root->right);
+
+        out.first = max(lp.first, rp.first) + 1;
+        if(lp.second && rp.second){
+            if (abs(lp.first - rp.first) > 1) {
+                out.second = false;
+            } else {
+                out.second = true;
+            }
+        }
+        else if(!lp.second || !rp.first){out.second = false;}
+        return out;
+    }
+    bool isBalanced(TreeNode* root) {
+        pair<int, bool> ans = isit(root);
+        return ans.second;
     }
 };
