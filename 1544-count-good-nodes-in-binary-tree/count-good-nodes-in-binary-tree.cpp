@@ -24,19 +24,17 @@ public:
             //good node
             if(root->left->val >= maxInPath){
                 ans++;
-                dfs(root->left,root->left->val);
             }
-            //bad node
-            else{dfs(root->left,maxInPath);}
+            int newmax= max(maxInPath,root->left->val);
+            dfs(root->left,newmax);
         }
         if(root->right){
             //good node
             if(root->right->val >= maxInPath){
                 ans++;
-                dfs(root->right,root->right->val);
             }
-            //bad node
-            else{dfs(root->right,maxInPath);}
+            int newmax= max(maxInPath,root->right->val);
+            dfs(root->right,newmax);
         }
     }
 };
