@@ -8,11 +8,7 @@ public:
             if(height[l] < height[r]){l++; continue;}
             else if(height[l] > height[r]){ r--; continue;}
             else{
-                if( (l+1<r-1)){
-                    if( height[l+1] > height[r-1]){l++;}
-                    else{r--;}
-                }
-                else{break;}
+                l++; r--;
             }
         }
         return maxWater;
